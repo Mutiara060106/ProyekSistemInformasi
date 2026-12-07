@@ -1,0 +1,2 @@
+<img src="{{ asset('images/toko-listrik.png') }}"
+    alt="Toko Listrik Sinar Sejahtera">
