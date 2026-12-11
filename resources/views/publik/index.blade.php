@@ -439,8 +439,8 @@ img {
     position: relative;
     background: #ffffff;
     overflow: hidden;
-    padding-top: 36px;
-    padding-bottom: 26px;
+    padding-top: 56px;
+    padding-bottom: 24px;
 }
 
 /* 3 Latar Belakang Otomatis Bergantian (Crossfade 15 detik, tanpa klik) */
@@ -573,7 +573,7 @@ img {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
 }
 
 /* 1. Pill Tag Merah */
@@ -665,7 +665,7 @@ img {
 .hero-clean-stats {
     display: inline-flex;
     align-items: center;
-    margin-top: 18px;
+    margin-top: 12px;
     padding: 16px 0;
     border: 1px solid #e3e8f0;
     border-radius: 20px;
@@ -2831,8 +2831,8 @@ img {
 
     /* Hero Section Sesuai Desain Baru */
     .hero-section {
-        padding-top: 18px;
-        padding-bottom: 12px;
+        padding-top: 32px;
+        padding-bottom: 14px;
     }
     .hero-container {
         flex-direction: column;
