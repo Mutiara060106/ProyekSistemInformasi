@@ -1439,7 +1439,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f8fafc;
+    background: #ffffff;
     position: relative;
     overflow: hidden;
     border-bottom: 1px solid #f1f5f9;
@@ -1448,8 +1448,10 @@ img {
 .product-img-box img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
+    padding: 10px;
+    box-sizing: border-box;
     transition: transform .4s ease;
 }
 
@@ -3566,7 +3568,10 @@ img {
 .pd-main-img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
+    padding: 12px;
+    box-sizing: border-box;
     display: block;
 }
 
@@ -3620,7 +3625,10 @@ img {
 .pd-thumb-btn img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
+    padding: 4px;
+    box-sizing: border-box;
     display: block;
 }
 
@@ -3948,9 +3956,10 @@ img {
                     </a>
 
                     <!-- 6. Kartu Statistik -->
+                    @php $totalProdukHero = isset($produk) ? $produk->count() : 0; @endphp
                     <div class="hero-clean-stats">
                         <div class="hero-stat-col">
-                            <span class="hero-stat-val"><em class="hero-stat-num" data-count-target="50" data-count-decimals="0" style="font-style: normal;">50</em><span>+</span></span>
+                            <span class="hero-stat-val"><em class="hero-stat-num" data-count-target="{{ $totalProdukHero }}" data-count-decimals="0" style="font-style: normal;">{{ $totalProdukHero }}</em><span>+</span></span>
                             <span class="hero-stat-lbl">Item Produk</span>
                         </div>
                         <div class="hero-stat-col">

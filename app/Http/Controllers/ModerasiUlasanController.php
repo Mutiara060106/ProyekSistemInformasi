@@ -8,25 +8,18 @@ use Illuminate\Support\Facades\DB;
 
 class ModerasiUlasanController extends Controller
 {
-    /**
-     * Path file penyimpanan ulasan persist (fallback cache)
-     */
+   
     public static function getStoragePath(): string
     {
         return storage_path('app/reviews.json');
     }
 
-    /**
-     * Mengambil daftar ulasan default (kosong agar pengguna bisa input sendiri)
-     */
+
     public static function getDefaultReviews(): array
     {
         return [];
     }
 
-    /**
-     * Membaca ulasan dari file cache JSON
-     */
     public static function getJsonReviews(): array
     {
         $path = self::getStoragePath();

@@ -515,7 +515,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #f8fafc;
+            background: #ffffff;
             position: relative;
             overflow: hidden;
             border-bottom: 1px solid #f1f5f9;
@@ -524,8 +524,10 @@
         .product-img-box img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
+            padding: 10px;
+            box-sizing: border-box;
             transition: transform .4s ease;
         }
 
@@ -751,7 +753,10 @@
         .pd-main-img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            object-position: center;
+            padding: 12px;
+            box-sizing: border-box;
             display: block;
         }
 
