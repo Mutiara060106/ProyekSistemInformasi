@@ -9,38 +9,21 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
-/**
- * Test sistem (Feature Test) dengan 15 assert PHPUnit yang berbeda makna.
- *
- * Bagian:
- *   A. HALAMAN PUBLIK  (No. 1 - 5)
- *   B. AKSES TAMU/GUEST ke halaman owner (No. 6 - 8)
- *   C. HALAMAN & DATA OWNER (No. 9 - 15)
- *
- * SESUAIKAN konstanta di bawah dengan route/kolom milik project Anda.
- */
 class STQATest extends TestCase
 {
     use RefreshDatabase;
 
-    // ---- SUDAH SESUAI route:list project Sinar Sejahtera ----
-    private const PUBLIC_HOME      = '/';           // publik.index
-    private const PUBLIC_CATALOG   = '/katalog';    // publik.katalog
-    private const LOGIN_URL        = '/login';      // login
-    private const OWNER_DASHBOARD  = '/dashboard';  // dashboard (DashboardController@index)
+    private const PUBLIC_HOME      = '/';           
+    private const PUBLIC_CATALOG   = '/katalog';    
+    private const LOGIN_URL        = '/login';     
+    private const OWNER_DASHBOARD  = '/dashboard';  
 
-    // ---- MASIH PERLU DICEK (belum terlihat di route:list) ----
-    private const OWNER_VIEW_FILE  = 'resources/views/dashboard.blade.php'; // TODO: cocokkan dengan folder resources/views
-    private const OWNER_ROLE       = 'owner';       // TODO: cocokkan dengan kolom role di tabel users
-
+    private const OWNER_VIEW_FILE  = 'resources/views/dashboard.blade.php'; 
+    private const OWNER_ROLE       = 'owner';       
     private function makeOwner(): User
     {
         return User::factory()->create(['role' => self::OWNER_ROLE]);
     }
-
-    /* =====================================================================
-     * A. HALAMAN PUBLIK (Home)
-     * ===================================================================== */
 
     // 1. assertEquals : halaman publik dapat dibuka (status 200)
     public function test_public_home_page_returns_200(): void
@@ -87,10 +70,6 @@ class STQATest extends TestCase
         );
     }
 
-    /* =====================================================================
-     * B. AKSES TAMU (belum login) ke halaman owner
-     * ===================================================================== */
-
     // 6. assertNull : tamu belum login, tidak ada user aktif
     public function test_guest_has_no_authenticated_user(): void
     {
@@ -113,26 +92,22 @@ class STQATest extends TestCase
         $this->assertStringEndsWith('/login', (string) $response->headers->get('Location'));
     }
 
-    /* =====================================================================
-     * C. HALAMAN & DATA OWNER
-     * ===================================================================== */
+    // 9. assertTrue : owner yang login berhasil membuka dashboard owner
+    public function test_owner_can_open_owner_dashboard(): void
+    {
+        $owner = $this->makeOwner();
 
-// 9. assertTrue : owner yang login berhasil membuka dashboard owner
-public function test_owner_can_open_owner_dashboard(): void
-{
-    $owner = $this->makeOwner();
+        $response = $this->actingAs($owner)->get(self::OWNER_DASHBOARD);
 
-    $response = $this->actingAs($owner)->get(self::OWNER_DASHBOARD);
+        $response->assertOk();
+    }
 
-    $response->assertOk();
-}
-
-    // 10. assertIsInt : ID owner yang tersimpan bertipe integer
-    public function test_owner_id_is_integer(): void
-{
-    $owner = $this->makeOwner();
-    $this->assertIsInt($owner->id_pengguna);
-}
+        // 10. assertIsInt : ID owner yang tersimpan bertipe integer
+        public function test_owner_id_is_integer(): void
+    {
+        $owner = $this->makeOwner();
+        $this->assertIsInt($owner->id_pengguna);
+    }
 
     // 11. assertArrayHasKey : data owner memiliki kolom "role"
     public function test_owner_data_has_role_key(): void
