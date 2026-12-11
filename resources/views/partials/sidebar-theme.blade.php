@@ -416,7 +416,7 @@
         .mobile-brand-wrap {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .mobile-brand-icon {
@@ -440,15 +440,15 @@
 
         .mobile-brand-sub {
             font-family: 'Outfit', sans-serif;
-            font-size: 10px;
+            font-size: 8.5px;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 0.8px;
             color: #082653;
         }
 
         .mobile-brand-title {
             font-family: 'Outfit', sans-serif;
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 800;
             letter-spacing: -0.2px;
             color: #991B1B;

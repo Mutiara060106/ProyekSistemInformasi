@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -9,13 +10,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('produk', function (Blueprint $table) {
-            $table->renameColumn('id', 'id_produk');
+            // Hapus index unik sebelum menghapus kolom
+            $table->dropUnique(['kode_produk']);
 
             $table->dropColumn([
                 'kode_produk',
                 'kategori',
                 'deskripsi'
             ]);
+
+            $table->renameColumn('id', 'id_produk');
         });
 
         Schema::table('produk', function (Blueprint $table) {
@@ -35,6 +39,12 @@ return new class extends Migration
             ]);
 
             $table->renameColumn('id_produk', 'id');
+        });
+
+        Schema::table('produk', function (Blueprint $table) {
+            $table->string('kode_produk')->unique();
+            $table->string('kategori');
+            $table->text('deskripsi')->nullable();
         });
     }
 };

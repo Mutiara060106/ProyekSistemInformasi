@@ -105,6 +105,7 @@ button,input{font-family:inherit}
   font-size:1.85rem;
   letter-spacing:-.02em;
   line-height:1;
+  white-space:nowrap;
 }
 .brand-name .brand-sinar,
 .brand-name .brand-sejahtera{color:#991B1B}
@@ -131,6 +132,8 @@ button,input{font-family:inherit}
   color:#082653;
   text-transform:uppercase;
   line-height:1.3;
+  white-space:nowrap;
+  max-width:100%;
 }
 .portal-subtitle{
   font-family:var(--font-body);
@@ -215,6 +218,7 @@ label{font-weight:600;font-size:.9rem;color:#082653}
   color:#FFFFFF;
   font:700 1.05rem var(--font-body);
   padding:18px;
+  white-space:nowrap;
   box-shadow:0 16px 32px -12px rgba(153, 27, 27,.55);
   transition:filter .15s,transform .15s,box-shadow .15s;
 }
@@ -232,13 +236,40 @@ label{font-weight:600;font-size:.9rem;color:#082653}
 @media (max-width:900px){
   .shell{justify-content:center;padding:24px 16px}
 }
+@media (max-width:640px){
+  .shell{
+    min-height:100svh;
+    align-items:flex-start;
+    padding:18px 14px 28px;
+    overflow-y:auto;
+  }
+}
 @media (max-width:480px){
-  .shell{padding:16px}
-  .card{padding:24px 20px;border-radius:26px}
-  .brand-logo-emblem{width:56px;height:56px}
-  .brand-name{font-size:1.55rem}
-  .portal-title{font-size:.74rem}
-  .portal-subtitle{font-size:.78rem}
+  .shell{padding:14px 12px 24px}
+  .card{padding:20px 16px;border-radius:22px}
+  .brand-header{margin-bottom:14px}
+  .brandbox{gap:11px;margin-bottom:10px;max-width:100%}
+  .brand-logo-emblem{width:46px;height:46px}
+  .brand-sub-title{font-size:.66rem;letter-spacing:.07em;margin-bottom:2px}
+  .brand-name{font-size:clamp(1.12rem,5.1vw,1.45rem)}
+  .portal-identity{padding:8px 10px;gap:3px;border-radius:12px}
+  .portal-title{font-size:clamp(8.5px,2.45vw,.72rem);letter-spacing:.02em}
+  .portal-subtitle{font-size:.72rem}
+  .card h1{font-size:clamp(1.38rem,6.2vw,1.7rem)}
+  .lead{font-size:.82rem;line-height:1.48;margin:8px 0 16px}
+  .f{margin-bottom:14px}
+  label,.forgot{font-size:.82rem}
+  .box{border-radius:14px}
+  .box>svg{width:18px;height:18px;margin-left:12px}
+  .box input{font-size:16px;padding:13px 12px}
+  .eye{width:42px;height:42px}
+  .meta{margin:2px 0 16px}
+  .chk{font-size:.82rem;gap:8px}
+  .chk span{width:20px;height:20px}
+  .did{font-size:.74rem}
+  .go{font-size:clamp(.84rem,3.6vw,.95rem);padding:14px 16px;gap:8px;border-radius:15px}
+  .go svg{width:18px;height:18px;flex-shrink:0}
+  .foot{font-size:.78rem;margin:18px 0 0}
 }
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:2s}}
 </style>
@@ -274,7 +305,7 @@ label{font-weight:600;font-size:.9rem;color:#082653}
         </div>
       </div>
 
-      <h1>Selamat datang,</span>Owner</h1>
+      <h1>Selamat datang<span> Owner</span></h1>
       <p class="lead">Masukkan akun terdaftar untuk membuka dashboard kasir, rekonsiliasi omzet, dan kontrol inventaris gudang.</p>
 
       @if (session('error') || $errors->any())
@@ -300,7 +331,7 @@ label{font-weight:600;font-size:.9rem;color:#082653}
           <div class="row"><label for="user">Username</label></div>
           <div class="box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-            <input id="user" name="username" value="{{ old('username') }}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Masukkan Username atau Email" required>
+            <input id="user" name="username" value="{{ old('username') }}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Masukkan Username" autofocus required>
           </div>
           <div class="msg">{{ $errors->first('username') ?? 'Username wajib diisi.' }}</div>
         </div>
@@ -327,7 +358,6 @@ label{font-weight:600;font-size:.9rem;color:#082653}
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
             Ingat perangkat ini
           </label>
-          <span class="did">ID: PRP-01</span>
         </div>
 
         <button class="go" id="go" type="submit">
@@ -346,11 +376,25 @@ label{font-weight:600;font-size:.9rem;color:#082653}
 var $ = function(id) { return document.getElementById(id); };
 
 // Pastikan username & kata sandi tetap kosong saat halaman dibuka (cegah autofill otomatis browser)
+// dan langsung fokus ke kolom username tanpa menggeser posisi logo/header
+function focusUsernameField() {
+  var u = $('user');
+  if (!u) return;
+  try {
+    u.focus({ preventScroll: true });
+  } catch (err) {
+    u.focus();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', focusUsernameField);
+
 window.addEventListener('pageshow', function() {
   @if(!old('username'))
     if ($('user')) $('user').value = '';
   @endif
   if ($('pass')) $('pass').value = '';
+  focusUsernameField();
 });
 var EYE_ON = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
 var EYE_OFF = '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.5 6.6C3.6 8.4 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>';

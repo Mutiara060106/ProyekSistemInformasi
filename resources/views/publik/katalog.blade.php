@@ -880,8 +880,37 @@
             .header-store-status .store-status-city { display: none; }
         }
 
+        @media (max-width: 640px) {
+            .header-main {
+                min-height: 56px;
+                padding: 8px 12px;
+                gap: 8px;
+            }
+            .header-brand-clean {
+                gap: 8px;
+                flex-shrink: 0;
+            }
+            .header-bolt-badge {
+                width: 36px;
+                height: 36px;
+                border-radius: 10px;
+            }
+            .header-bolt-badge svg {
+                width: 18px;
+                height: 18px;
+            }
+            .header-brand-sub {
+                font-size: 8.5px;
+                letter-spacing: 0.8px;
+                line-height: 1.2;
+            }
+            .header-brand-main {
+                font-size: 14.5px;
+                line-height: 1.15;
+            }
+        }
+
         @media (max-width: 540px) {
-            .header-main { padding: 12px 14px; }
             .catalog-page-section { padding: 20px 12px 44px; }
             .catalog-main-title { font-size: 24px; }
             .catalog-main-sub { font-size: 13.5px; margin-bottom: 18px; }

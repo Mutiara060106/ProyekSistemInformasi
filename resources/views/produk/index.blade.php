@@ -1710,10 +1710,24 @@
 
             .toolbar-left-group {
                 flex-direction: column;
+                align-items: stretch;
                 width: 100%;
+                min-width: 0;
             }
 
-            .search-input-box,
+            .search-input-box {
+                flex: none;
+                min-width: 0;
+                max-width: 100%;
+                width: 100%;
+                height: 50px;
+                padding: 0 16px;
+            }
+
+            .search-input-box input {
+                font-size: 15px;
+            }
+
             .category-select-box,
             .btn-add-product {
                 max-width: 100%;

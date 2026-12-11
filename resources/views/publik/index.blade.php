@@ -604,10 +604,10 @@ img {
 .hero-clean-h1 {
     margin: 0;
     font-family: 'Poppins', sans-serif;
-    font-size: 60px;
+    font-size: 52px;
     font-weight: 800;
     line-height: 1.08;
-    letter-spacing: -2px;
+    letter-spacing: -1.5px;
     color: #082653;
 }
 
@@ -670,6 +670,7 @@ img {
     border: 1px solid #e3e8f0;
     border-radius: 20px;
     background: #f5f7fb;
+    animation: heroStatsReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-stat-col {
@@ -677,6 +678,16 @@ img {
     flex-direction: column;
     gap: 2px;
     padding: 0 28px;
+    transition: transform 0.25s ease;
+    animation: heroStatColPop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-stat-col:nth-child(1) { animation-delay: 0.08s; }
+.hero-stat-col:nth-child(2) { animation-delay: 0.18s; }
+.hero-stat-col:nth-child(3) { animation-delay: 0.28s; }
+
+.hero-stat-col:hover {
+    transform: translateY(-2px);
 }
 
 .hero-stat-col + .hero-stat-col {
@@ -689,10 +700,55 @@ img {
     font-weight: 800;
     line-height: 1.2;
     color: #082653;
+    font-variant-numeric: tabular-nums;
 }
 
 .hero-stat-val span {
     color: #d61c2f;
+    display: inline-block;
+}
+
+.hero-stat-col:nth-child(3) .hero-stat-val span {
+    animation: heroStarPulse 2.4s ease-in-out 1.2s infinite;
+}
+
+@keyframes heroStatsReveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes heroStatColPop {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroStarPulse {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.16) rotate(8deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-clean-stats,
+    .hero-stat-col,
+    .hero-stat-col:nth-child(3) .hero-stat-val span {
+        animation: none !important;
+    }
 }
 
 .hero-stat-lbl {
@@ -2795,13 +2851,22 @@ img {
         text-align: left;
     }
     .hero-clean-tag {
-        font-size: 10.5px;
-        padding: 6px 12px;
+        font-size: clamp(8.5px, 2.45vw, 10.5px);
+        letter-spacing: 0.4px;
+        padding: 6px 11px;
+        gap: 7px;
+        white-space: nowrap;
+        max-width: 100%;
+        box-sizing: border-box;
         align-self: flex-start;
         text-align: left;
     }
+    .hero-clean-tag-dot {
+        width: 7px;
+        height: 7px;
+    }
     .hero-clean-h1 {
-        font-size: clamp(30px, 8vw, 40px);
+        font-size: clamp(26px, 7.2vw, 35px);
         letter-spacing: -1px;
         line-height: 1.12;
         text-align: left;
@@ -3857,12 +3922,6 @@ img {
             <div class="hero-container">
                 <!-- Kolom Kiri: Teks & Informasi Toko -->
                 <div class="hero-content">
-                    <!-- 1. Pill Tag Merah -->
-                    <span class="hero-clean-tag">
-                        <span class="hero-clean-tag-dot"></span>
-                        SOLUSI KEBUTUHAN LISTRIK RESMI &amp; TERLENGKAP
-                    </span>
-
                     <!-- 2. Headline Toko Listrik Sinar Sejahtera -->
                     <h1 class="hero-clean-h1">
                         <span class="brand-toko-listrik">Toko Listrik</span><br>
@@ -3891,15 +3950,15 @@ img {
                     <!-- 6. Kartu Statistik -->
                     <div class="hero-clean-stats">
                         <div class="hero-stat-col">
-                            <span class="hero-stat-val">50<span>+</span></span>
+                            <span class="hero-stat-val"><em class="hero-stat-num" data-count-target="50" data-count-decimals="0" style="font-style: normal;">50</em><span>+</span></span>
                             <span class="hero-stat-lbl">Item Produk</span>
                         </div>
                         <div class="hero-stat-col">
-                            <span class="hero-stat-val">100<span>%</span></span>
+                            <span class="hero-stat-val"><em class="hero-stat-num" data-count-target="100" data-count-decimals="0" style="font-style: normal;">100</em><span>%</span></span>
                             <span class="hero-stat-lbl">Original &amp; SNI</span>
                         </div>
                         <a href="#ulasan" class="hero-stat-col" style="text-decoration: none; color: inherit;" title="Lihat ulasan pelanggan">
-                            <span class="hero-stat-val">{{ $avgRating ?? '4.8' }}<span>★</span></span>
+                            <span class="hero-stat-val"><em class="hero-stat-num" data-count-target="{{ $avgRating ?? '4.8' }}" data-count-decimals="1" style="font-style: normal;">{{ $avgRating ?? '4.8' }}</em><span>★</span></span>
                             <span class="hero-stat-lbl">Rating Kepuasan</span>
                         </a>
                     </div>
@@ -4471,7 +4530,7 @@ img {
 
     <!-- FOOTER -->
     <footer class="site-footer">
-        <p>&copy; {{ date('Y') }} <strong><span class="brand-toko-listrik">Toko Listrik</span> <span class="brand-sinar">Sinar</span> <span class="brand-sejahtera">Sejahtera</span></strong> Parepare</p>
+        <p>&copy; {{ date('Y') }} <strong><span class="brand-toko-listrik">Toko Listrik</span> <span class="brand-sinar">Sinar</span> <span class="brand-sejahtera">Sejahtera</span></strong> Semua Hak Dilindungi</p>
     </footer>
 
 </div>
@@ -5224,6 +5283,51 @@ window.addEventListener('keydown', function (e) {
         closeProductDetailModal();
     }
 });
+
+// ANIMASI ANGKA COUNT-UP PADA KARTU STATISTIK HERO SAAT HALAMAN DIBUKA
+(function () {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const counters = document.querySelectorAll('.hero-stat-num[data-count-target]');
+    if (!counters.length) return;
+
+    function animateCounter(el, delay) {
+        const target = parseFloat(el.getAttribute('data-count-target'));
+        const decimals = parseInt(el.getAttribute('data-count-decimals') || '0', 10);
+        if (isNaN(target)) return;
+
+        el.textContent = decimals > 0 ? (0).toFixed(decimals) : '0';
+
+        const duration = 1150;
+        let startTime = null;
+
+        function step(ts) {
+            if (!startTime) startTime = ts;
+            const elapsed = ts - startTime;
+            if (elapsed < delay) {
+                requestAnimationFrame(step);
+                return;
+            }
+            const progress = Math.min(1, (elapsed - delay) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = target * eased;
+            el.textContent = decimals > 0 ? current.toFixed(decimals) : String(Math.round(current));
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                el.textContent = decimals > 0 ? target.toFixed(decimals) : String(Math.round(target));
+            }
+        }
+
+        requestAnimationFrame(step);
+    }
+
+    counters.forEach(function (el, idx) {
+        animateCounter(el, idx * 120);
+    });
+})();
 
 </script>
 

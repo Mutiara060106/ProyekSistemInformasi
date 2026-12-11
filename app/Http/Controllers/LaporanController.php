@@ -251,8 +251,8 @@ class LaporanController extends Controller
         $donutRataRata = 'Rata-rata Rp ' . number_format($daysCount > 0 ? round($totalOmzet / $daysCount) : 0, 0, ',', '.') . '/hari';
 
         // 1. Donut Segments (Breakdown 7 hari atau per hari periode)
-        // Palet warna lembut (muted) per hari agar tetap berbeda namun tidak mencolok
-        $colors = ['#3B5B8A', '#C9A959', '#4D8B6F', '#B55D5D', '#5E7EA8', '#C48A5A', '#7B8794'];
+        // Palet warna cerah dan jelas per hari
+        $colors = ['#2563EB', '#F59E0B', '#10B981', '#EF4444', '#8B5CF6', '#F97316', '#06B6D4'];
         $donutSegments = [];
         $circ = 477.52; // 2 * pi * 76
         $accumulatedOffset = 0;
